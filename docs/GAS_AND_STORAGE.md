@@ -13,6 +13,8 @@ The `Series` struct is stored in a mapping keyed by `uint256 seriesId`. The fiel
 ## Redemption path
 `redeem` checks maturity before mutating balances. The payout is `redemptionValue * quantity`, and the external transfer happens after the balance and redeemed counters are updated. A failed transfer reverts the whole call.
 
+Maturity is a hard boundary. Before `maturity`, `redeem` reverts with `MaturityNotReached`; at or after `maturity`, the holder can redeem any quantity up to the recorded balance. The series remains readable after maturity, and `isOpen` becomes false once the issue window closes or the cap is reached.
+
 ## View helpers
 `quoteCost`, `quoteRedemption`, and `quoteBatch` are read-only. `quoteBatch` checks array lengths and series existence, then returns a new `uint256[]`. These helpers are intended for off-chain quoting and do not change storage.
 
